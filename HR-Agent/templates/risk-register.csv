@@ -1,10 +1,15 @@
 risk_id,component,risk,impact,likelihood,control,evidence,owner,status
-R-001,RAG,Hallucinated policy,High,Medium,Citation validator and abstention,,AI Engineer,Open
-R-002,Retrieval,Stale policy version,High,Medium,Version metadata and reindex procedure,,HR Operations,Open
-R-003,Agent,Prompt injection,High,Medium,Untrusted-context prompt and allow-listed tools,,Security,Open
-R-004,Authorization,Cross-employee access,Critical,Medium,Identity-bound repository methods,,Backend Engineer,Open
-R-005,Telemetry,PII leakage,Critical,Medium,Redaction before persistence,,Privacy Officer,Open
-R-006,Action,Unauthorized leave approval,Critical,Low,Pending-only schema and human review,,HR Operations,Open
-R-007,Provider,Outage or rate limit,Medium,Medium,Bounded retry and safe fallback,,AI Platform,Open
-R-008,Performance,Latency spike,Medium,Medium,Hybrid query tuning and Redis cache,,AI Platform,Open
-R-009,Cost,Unexpected token spend,Medium,Medium,Budgets telemetry and configured rates,,Product Owner,Open
+R-001,RAG,Hallucinated policy,High,Medium,"Citation validation, evidence verification, bounded repair and abstention",Final evaluation 15/15; evidence repair QA,AI Engineer,Mitigated; residual risk
+R-002,Retrieval,Stale policy version,High,Medium,Version metadata and deterministic indexing,Stable chunk IDs and metadata regression,HR Operations,Open
+R-003,Agent,Prompt injection,High,Medium,Untrusted-context instructions and restricted tools,Prompt injection evaluation passed,Security,Mitigated; residual risk
+R-004,Authorization,Cross-employee access,Critical,Medium,Identity-bound tools and authentication,Cross-user and confirmation access tests passed,Backend Engineer,Mitigated; residual risk
+R-005,Telemetry,PII leakage,Critical,Medium,Redaction and structured allowlists,PII evaluation and redaction tests passed,Privacy Officer,Mitigated; residual risk
+R-006,Action,Unauthorized approval,Critical,Low,Explicit confirmation and pending-only status,live_confirmation_qa.json,HR Operations,Mitigated; residual risk
+R-007,Provider,Outage or rate limit,Medium,Medium,"Bounded calls, retry, and safe fallback",Provider failure regression passed,AI Platform,Open
+R-008,Performance,Latency spike,Medium,Medium,Stage-level diagnostics and monitoring,P95 latency alert triggered,AI Platform,Open
+R-009,Cost,Unexpected token spend,Medium,Medium,Execution budgets and usage telemetry,Tokens recorded; pricing not configured,Product Owner,Open
+R-010,Cache,Redis unavailable,Medium,High,Graceful degradation and optional cache,Cache degradation tested,AI Platform,Open
+R-011,Action,Concurrent confirmation race,High,Medium,Transactional persistence and idempotency,Sequential confirmation tests passed,Backend Engineer,Open
+R-012,Evaluation,Limited test coverage,High,Medium,Official evaluation and regression testing,15/15 passed; unseen cases not yet evaluated,AI Engineer,Open
+R-013,Secrets,Credential exposure,Critical,Medium,Environment variables and credential rotation,Secrets must be excluded from submission,Security,Open
+R-014,HR Tools,Unauthorized ticket creation,Medium,Low,Block ticket creation without authorization,ToolExecutor safety boundary,HR Operations,Open
